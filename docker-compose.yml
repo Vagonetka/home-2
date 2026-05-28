@@ -16,7 +16,8 @@ services:
       - "8428:8428"
     volumes:
       - ./victoria-data:/victoria-metrics-data
+    env_file:
+      - ./victoriametrics.env
     command:
-      - '-storageDataPath=/victoria-metrics-data'
-      - '-httpListenAddr=:8428'
-      - '-retentionPeriod=2d'
+      - "--envflag.enable=true"
+      - "--envflag.prefix=VM_"
